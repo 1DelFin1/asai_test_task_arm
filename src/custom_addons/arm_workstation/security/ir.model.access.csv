@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_arm_task_user,arm.task.user,arm_workstation.model_arm_task,base.group_user,1,1,0,0
+access_arm_task_manager,arm.task.manager,arm_workstation.model_arm_task,base.group_system,1,1,1,1
+access_arm_task_scrap_wizard,arm.task.scrap.wizard,arm_workstation.model_arm_task_scrap_wizard,,1,1,1,1

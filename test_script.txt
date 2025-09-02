@@ -1,0 +1,2 @@
+
+docker compose exec odoo odoo --test-tags arm_workstation_tests -d asai-db --db_host=db --db_user=odoo --db_password=odoo --stop-after-init --xmlrpc-port=8070 --log-level=test

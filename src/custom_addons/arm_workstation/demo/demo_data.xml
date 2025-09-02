@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="demo_task_1" model="arm.task">
+        <field name="name">Раскрой дверцы шкафа-купе</field>
+        <field name="state">ready</field>
+    </record>
+    <record id="demo_task_2" model="arm.task">
+        <field name="name">Фрезеровка фасадов</field>
+        <field name="state">ready</field>
+    </record>
+    <record id="demo_task_3" model="arm.task">
+        <field name="name">Сборка тумбы прикроватной</field>
+        <field name="state">ready</field>
+    </record>
+</odoo>

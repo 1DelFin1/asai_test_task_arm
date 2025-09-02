@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_arm_task_list_cards" model="ir.ui.view">
+        <field name="name">arm.task.list.cards</field>
+        <field name="model">arm.task</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'done'"
+                  decoration-warning="state == 'progress'"
+                  decoration-danger="state == 'scrap'"
+                  class="o_list_view_cards">
+
+                <field name="name"/>
+                <field name="state"/>
+                <field name="user_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+
+                <field name="scrap_reason" string="Причина брака"/>
+
+                <button name="action_take" string="ВЗЯТЬ В РАБОТУ" type="object"
+                class="btn-primary" invisible="state != 'ready'"/>
+
+                <button name="action_done" string="ГОТОВО" type="object"
+                class="btn-success" invisible="state != 'progress'"/>
+
+                <button name="action_scrap" string="БРАК" type="object"
+                class="btn-danger" invisible="state != 'progress'"/>
+
+                <button name="action_view_details" string="ПОДРОБНЕЕ" type="object"
+                class="btn-secondary"/>
+
+                <button name="action_view_files" string="ФАЙЛЫ" type="object"
+                class="btn-light"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_arm_task_form" model="ir.ui.view">
+        <field name="name">arm.task.form</field>
+        <field name="model">arm.task</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="state"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+
+                    <div>
+                        <label for="scrap_reason" string="Причина брака"
+                               invisible="state != 'scrap'"/>
+                        <field name="scrap_reason" readonly="1"
+                               invisible="state != 'scrap'"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_arm_task" model="ir.actions.act_window">
+        <field name="name">ARM Tasks</field>
+        <field name="res_model">arm.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_arm_task_list_cards"/>
+        <field name="context">{'search_default_ready': 1}</field>
+    </record>
+
+    <menuitem id="menu_arm_root" name="Production ARM" sequence="10"/>
+    <menuitem id="menu_arm_tasks" name="Tasks" parent="menu_arm_root" action="action_arm_task" sequence="20"/>
+</odoo>
